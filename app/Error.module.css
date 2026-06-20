@@ -1,0 +1,26 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: var(--color-background);
+}
+
+.card {
+  max-width: 400px;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.icon {
+  font-size: 4.8rem;
+  margin-bottom: 24px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  justify-content: center;
+}

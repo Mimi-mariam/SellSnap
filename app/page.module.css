@@ -1,0 +1,110 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 140px 24px 0;
+  text-align: center;
+  background: radial-gradient(circle at top right, var(--color-primary-container) 0%, transparent 40%),
+              radial-gradient(circle at bottom left, var(--color-secondary-container) 0%, transparent 40%);
+}
+
+.heroContent {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.badge {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: var(--font-label-large-font-size);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-family: var(--font-display-large-font-family);
+  font-size: var(--font-display-large-font-size);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-on-background);
+  letter-spacing: -2px;
+}
+
+.highlight {
+  color: var(--color-primary);
+}
+
+.subtitle {
+  font-size: var(--font-headline-small-font-size);
+  color: var(--color-on-surface-variant);
+  max-width: 600px;
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.stats {
+  margin-top: 64px;
+  display: flex;
+  gap: 48px;
+  border-top: 1px solid var(--color-outline-variant);
+  padding-top: 32px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statItem strong {
+  font-size: var(--font-headline-medium-font-size);
+  color: var(--color-primary);
+}
+
+.statItem span {
+  font-size: var(--font-body-medium-font-size);
+  color: var(--color-on-surface-variant);
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: var(--font-display-small-font-size);
+    letter-spacing: -1px;
+  }
+  
+  .subtitle {
+    font-size: var(--font-body-large-font-size);
+  }
+  
+  .ctaGroup {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .ctaGroup button {
+    width: 100%;
+  }
+  
+  .stats {
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

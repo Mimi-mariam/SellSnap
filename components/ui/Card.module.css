@@ -1,0 +1,15 @@
+.root {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.none { padding: 0; }
+.sm { padding: 12px; }
+.md { padding: 20px; }
+.lg { padding: 32px; }
+@media (max-width: 768px) {
+  .lg { padding: 24px; }
+}

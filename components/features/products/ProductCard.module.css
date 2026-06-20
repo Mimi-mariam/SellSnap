@@ -1,0 +1,53 @@
+.root {
+  transition: transform 0.2s;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.root:hover {
+  transform: translateY(-4px);
+}
+
+.imageContainer {
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background-color: var(--color-surface-container);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.name {
+  font-size: var(--font-title-medium-font-size);
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.price {
+  font-size: var(--font-headline-small-font-size);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.copyBtn {
+  min-width: 90px;
+}

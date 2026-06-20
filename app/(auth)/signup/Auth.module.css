@@ -1,0 +1,52 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-background);
+  padding: 24px;
+}
+
+.card {
+  max-width: 440px;
+  width: 100%;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-family: var(--font-headline-medium-font-family);
+  font-size: var(--font-headline-medium-font-size);
+  color: var(--color-on-background);
+}
+
+.subtitle {
+  color: var(--color-on-surface-variant);
+  margin-top: 8px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.error {
+  color: var(--color-error);
+  font-size: var(--font-body-small-font-size);
+}
+
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: var(--font-body-medium-font-size);
+  color: var(--color-on-surface-variant);
+}
+
+.footer a {
+  color: var(--color-primary);
+  font-weight: 600;
+}

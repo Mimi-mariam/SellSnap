@@ -1,0 +1,94 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String    @id @default(cuid())
+  name                 String
+  email                String    @unique
+  businessName         String
+  businessDescription  String?
+  passwordHash         String
+  createdAt            DateTime  @default(now())
+  onboardingComplete   Boolean             @default(false)
+  products             Product[]
+  passwordResetTokens  PasswordResetToken[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  name        String
+  description String
+  price       Int      // stored in kobo (smallest unit)
+  imageUrl    String
+  uniqueSlug  String   @unique
+  createdAt   DateTime @default(now())
+  orders      Order[]
+}
+
+model Order {
+  id                   String      @id @default(cuid())
+  productId            String
+  product              Product     @relation(fields: [productId], references: [id])
+  buyerEmail           String?
+  amount               Int         // stored in kobo
+  status               OrderStatus @default(PENDING)
+  transactionReference String      @unique
+  createdAt            DateTime    @default(now())
+  payment              Payment?
+  paymentLogs          PaymentLog[]
+}
+
+model Payment {
+  id               String        @id @default(cuid())
+  orderId          String        @unique
+  order            Order         @relation(fields: [orderId], references: [id])
+  gatewayReference String
+  status           PaymentStatus @default(PENDING)
+  paidAt           DateTime?
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model PaymentLog {
+  id               String   @id @default(cuid())
+  orderId          String?
+  order            Order?   @relation(fields: [orderId], references: [id])
+  transactionRef   String?
+  gatewayReference String?
+  eventType        String
+  amount           Int?
+  currency         String?
+  status           String?
+  message          String?
+  rawData          String?
+  createdAt        DateTime @default(now())
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
