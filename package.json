@@ -22,6 +22,10 @@
     "react-dom": "19.2.4",
     "zod": "^4.4.1"
   },
+  "optionalDependencies": {
+    "opencode-windows-x64": "^1.14.31",
+    "opencode-windows-x64-baseline": "^1.14.31"
+  },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
@@ -29,8 +33,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
-    "opencode-windows-x64": "^1.14.31",
-    "opencode-windows-x64-baseline": "^1.14.31",
     "typescript": "^5"
   }
 }
